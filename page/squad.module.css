@@ -1,0 +1,846 @@
+/* The squad's page: one column on a phone, two where there is room. Elanor's tokens only. */
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+	max-inline-size: 80rem;
+	margin-inline: auto;
+	inline-size: 100%;
+	box-sizing: border-box;
+	padding: var(--semantic-dimension-space-padding-large);
+	container-type: inline-size;
+	overflow-wrap: anywhere;
+}
+
+.page ul,
+.sheet ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.muted,
+.line,
+.facts,
+.part small,
+.sheet small {
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+
+.bar,
+.head,
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.bar {
+	justify-content: space-between;
+}
+
+.head {
+	justify-content: space-between;
+}
+
+.line {
+	margin: 0;
+}
+
+/* What the player has to do something about. */
+.call {
+	margin: 0;
+	padding: var(--semantic-dimension-space-padding-small) var(--semantic-dimension-space-padding-medium);
+	border: 1px solid var(--semantic-color-border-warning);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-fill-secondary-warning);
+	color: var(--semantic-color-text-on-secondary-fill-warning);
+	font-weight: 600;
+}
+
+/* A row of the page's parts, where they stand in one column. */
+.jump {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 1;
+	display: flex;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	overflow-x: auto;
+	padding-block: var(--semantic-dimension-space-padding-x-small);
+	background: var(--semantic-color-background-canvas);
+}
+
+.jump button {
+	flex: none;
+}
+
+[data-part] {
+	scroll-margin-block-start: 3.25rem;
+}
+
+.notes {
+	color: var(--semantic-color-text-secondary);
+}
+
+.notes summary {
+	min-block-size: 2rem;
+	align-content: center;
+	font: var(--semantic-typography-ui-secondary);
+	cursor: pointer;
+}
+
+.lines {
+	white-space: pre-line;
+}
+
+.hidden {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.columns {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-medium);
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@container (width >= 56rem) {
+	.columns {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: start;
+	}
+
+	.jump {
+		display: none;
+	}
+}
+
+.column {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.part,
+.start,
+.notice,
+.gift {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding: var(--semantic-dimension-space-padding-medium);
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+}
+
+.start {
+	gap: var(--semantic-dimension-space-gap-medium);
+	max-inline-size: 48rem;
+}
+
+.byHand {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.notice,
+.gift {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+	border-color: var(--semantic-color-border-information);
+	background: var(--semantic-color-background-fill-secondary-information);
+}
+
+/* The bonds and the pool's filters. */
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-inline-size: 0;
+}
+
+.chips legend:not(.hidden) {
+	padding: 0 0 var(--semantic-dimension-space-padding-x-small);
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	min-block-size: 2.25rem;
+	padding-inline: var(--semantic-dimension-space-padding-small);
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-full);
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.chip:hover,
+.card:hover,
+.row:hover,
+.held:hover {
+	background: var(--semantic-color-background-fill-ghost-hover);
+}
+
+.chip[data-off="true"] {
+	color: var(--semantic-color-text-secondary);
+	border-style: dashed;
+}
+
+.chip[aria-pressed="true"] {
+	border-color: var(--semantic-color-border-information);
+	background: var(--semantic-color-background-fill-secondary-information);
+}
+
+.chip:focus-visible,
+.card:focus-visible,
+.row:focus-visible,
+.held:focus-visible,
+.game:focus-visible,
+.stand:focus-visible,
+.strip button:focus-visible,
+.skills button:focus-visible,
+.table button:focus-visible,
+.smallCards button:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: 1px;
+}
+
+.sign {
+	flex: none;
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	background: currentColor;
+	mask-position: center;
+	mask-repeat: no-repeat;
+	mask-size: contain;
+}
+
+.sign[data-kind="foe"] {
+	inline-size: 2rem;
+	block-size: 2rem;
+}
+
+.detail {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	padding: var(--semantic-dimension-space-padding-small);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-fill-secondary);
+}
+
+/* Operators. */
+.face {
+	position: relative;
+	flex: none;
+	display: inline-grid;
+	place-items: center;
+	overflow: hidden;
+	box-sizing: border-box;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-fill-secondary);
+}
+
+.face img {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+}
+
+.cards {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-small);
+	grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+}
+
+.card,
+.row {
+	inline-size: 100%;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	block-size: 100%;
+	padding: var(--semantic-dimension-space-padding-small);
+}
+
+.name {
+	font-weight: 600;
+}
+
+.facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-xx-small) var(--semantic-dimension-space-gap-small);
+	margin-block-start: auto;
+}
+
+.facts [data-some="true"] {
+	color: var(--semantic-color-text-primary);
+	font-weight: 600;
+}
+
+.facts [data-near] {
+	color: var(--semantic-color-text-information);
+	font-weight: 600;
+}
+
+/* Of a while ago. */
+.part[data-old="true"] .cards,
+.smallCards[data-old="true"],
+.seat[data-old="true"] .strip,
+.seat[data-old="true"] .hand {
+	opacity: 0.6;
+}
+
+.facts [data-few="true"],
+.count[data-few="true"] {
+	color: var(--semantic-color-text-warning);
+	font-weight: 600;
+}
+
+.pool {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+
+.row {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	column-gap: var(--semantic-dimension-space-gap-small);
+	min-block-size: 2.75rem;
+	padding: var(--semantic-dimension-space-padding-x-small) var(--semantic-dimension-space-padding-small);
+}
+
+.row small {
+	white-space: nowrap;
+}
+
+.count {
+	font-variant-numeric: tabular-nums;
+}
+
+/* The squad. */
+.layers {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+}
+
+.layers meter {
+	inline-size: 100%;
+	block-size: 0.75rem;
+}
+
+.seats {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.seat {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	padding-block-start: var(--semantic-dimension-space-padding-small);
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+}
+
+.strip,
+.hand {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.strip {
+	column-gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.strip li {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	color: var(--semantic-color-text-secondary);
+}
+
+.strip li[data-active="true"] {
+	color: var(--semantic-color-text-primary);
+}
+
+.strip button {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	min-block-size: 2rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.strip button:hover {
+	text-decoration: underline;
+}
+
+.strip b {
+	font-variant-numeric: tabular-nums;
+}
+
+.held {
+	position: relative;
+	display: inline-flex;
+	padding: 2px;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	cursor: pointer;
+}
+
+.held b {
+	position: absolute;
+	inset-block-end: 0;
+	inset-inline-end: 0;
+	min-inline-size: 1.1rem;
+	padding-inline: 2px;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	font-weight: 700;
+	text-align: center;
+}
+
+/* The enemy. */
+.enemy summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-block-size: 2.75rem;
+	cursor: pointer;
+}
+
+.enemy ul {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding-block: var(--semantic-dimension-space-padding-small);
+}
+
+.enemy img {
+	flex: none;
+	border-radius: var(--semantic-dimension-radius-small);
+	object-fit: contain;
+}
+
+.sheet {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.sheet .head {
+	justify-content: start;
+}
+
+.foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+/* The small window over the game. */
+.floating {
+	margin: 0;
+	overflow: auto;
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-primary);
+}
+
+/* What an owner may do about the reading page. */
+.access {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.stands {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.page .tiles {
+	display: grid;
+	justify-content: start;
+	grid-auto-columns: 2rem;
+	grid-auto-rows: 2rem;
+	gap: 0.625rem;
+	padding: 0.625rem;
+}
+
+.beside {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+}
+
+.stand {
+	position: relative;
+	display: inline-flex;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+}
+
+button.stand {
+	cursor: pointer;
+}
+
+/* The way they face: a point beside the picture. */
+.stand i {
+	position: absolute;
+	inline-size: 0.5rem;
+	block-size: 0.75rem;
+	background: currentColor;
+	clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.stand [data-faces="right"] {
+	inset: calc(50% - 0.375rem) auto auto calc(100% + 1px);
+}
+
+.stand [data-faces="left"] {
+	inset: calc(50% - 0.375rem) calc(100% + 1px) auto auto;
+	rotate: 180deg;
+}
+
+.stand [data-faces="up"] {
+	inset: auto auto calc(100% - 1px) calc(50% - 0.25rem);
+	rotate: -90deg;
+}
+
+.stand [data-faces="down"] {
+	inset: calc(100% - 1px) auto auto calc(50% - 0.25rem);
+	rotate: 90deg;
+}
+
+.unseen {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.stranger {
+	display: grid;
+	place-items: center;
+	inline-size: 2rem;
+	block-size: 2rem;
+	border: 1px dashed currentColor;
+	border-radius: var(--semantic-dimension-radius-small);
+	color: var(--semantic-color-text-secondary);
+}
+
+.rooms {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.roomList {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.damage {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.damage[data-damage="old"] .hitters {
+	opacity: 0.6;
+}
+
+.hitters {
+	display: flex;
+	flex-direction: column;
+}
+
+.hitters > li {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: start;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.hitters summary,
+.hitters li > .head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	column-gap: var(--semantic-dimension-space-gap-small);
+	min-block-size: 2.25rem;
+}
+
+.hitters summary {
+	cursor: pointer;
+}
+
+/* A summary laid out as a row loses its own mark. */
+.hitters summary > span:first-child::before {
+	content: "▸ ";
+	color: var(--semantic-color-text-secondary);
+}
+
+.hitters details[open] summary > span:first-child::before {
+	content: "▾ ";
+}
+
+.skills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.skills button {
+	min-block-size: 2.25rem;
+	padding-inline: var(--semantic-dimension-space-padding-small);
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: inherit;
+	font: var(--semantic-typography-ui-secondary);
+	cursor: pointer;
+}
+
+.skills button[aria-pressed="true"] {
+	border-color: currentColor;
+}
+
+.how {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding-block: var(--semantic-dimension-space-gap-x-small);
+}
+
+.raised select {
+	min-block-size: 2.25rem;
+}
+
+.raised {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+/* The record. */
+.rounds {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rounds summary {
+	min-block-size: 2.75rem;
+	align-content: center;
+	cursor: pointer;
+}
+
+.rounds details > div {
+	padding-block-end: var(--semantic-dimension-space-padding-small);
+}
+
+.steps li {
+	display: flex;
+	align-items: baseline;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.steps time {
+	flex: none;
+	min-inline-size: 2.5rem;
+	font-variant-numeric: tabular-nums;
+}
+
+/* The matches before. */
+.games {
+	display: flex;
+	flex-direction: column;
+}
+
+.game {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	inline-size: 100%;
+	min-block-size: 2.75rem;
+	padding: var(--semantic-dimension-space-padding-small);
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.game:hover {
+	background: var(--semantic-color-background-fill-ghost-hover);
+}
+
+.game span {
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+
+.tableBox {
+	overflow-x: auto;
+}
+
+.table {
+	inline-size: 100%;
+	max-inline-size: 48rem;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+	padding: var(--semantic-dimension-space-gap-x-small) var(--semantic-dimension-space-gap-medium);
+	text-align: end;
+	white-space: nowrap;
+}
+
+.table thead th {
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+
+.table tr[data-row] {
+	cursor: pointer;
+}
+
+.table tr[data-row]:hover {
+	background: var(--semantic-color-background-fill-ghost-hover);
+}
+
+.table button {
+	min-block-size: 2.25rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.table button::before {
+	content: "▸ ";
+	color: var(--semantic-color-text-secondary);
+}
+
+.table button[aria-expanded="true"]::before {
+	content: "▾ ";
+}
+
+.table td[colspan] {
+	padding-block-end: var(--semantic-dimension-space-padding-medium);
+	text-align: start;
+	white-space: normal;
+}
+
+@container (width < 40rem) {
+	.table th,
+	.table td {
+		padding-inline: var(--semantic-dimension-space-gap-x-small);
+	}
+}
+
+/* The small window over the game: a card takes two lines, so that a whole shop and the layers are in sight. */
+.small {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	padding: var(--semantic-dimension-space-padding-small);
+	overflow-wrap: anywhere;
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.small p,
+.small ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.smallCards button {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	column-gap: var(--semantic-dimension-space-gap-small);
+	align-items: center;
+	inline-size: 100%;
+	padding: 2px 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.smallCards button > :first-child {
+	grid-row: 1 / 3;
+}
+
+.smallCards button > small {
+	grid-area: 2 / 2;
+	color: var(--semantic-color-text-secondary);
+}
+
+.smallCards button > .facts {
+	grid-area: 1 / 3 / 3 / 4;
+	max-inline-size: 11rem;
+	margin: 0;
+	justify-content: end;
+}

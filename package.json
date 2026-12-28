@@ -1,0 +1,43 @@
+{
+	"name": "stronghold-roam",
+	"version": "0.1.0",
+	"description": "Pi Roam 插件：打《明日方舟》卫戍协议时的联机看板，共享一次游戏窗口，禁用名单、商店和叠层自动读出。",
+	"keywords": [
+		"pi-roam",
+		"pi-roam-plugin",
+		"arknights",
+		"明日方舟",
+		"卫戍协议"
+	],
+	"license": "MIT",
+	"homepage": "https://github.com/973212983/stronghold-roam#readme",
+	"bugs": "https://github.com/973212983/stronghold-roam/issues",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/973212983/stronghold-roam.git"
+	},
+	"type": "module",
+	"exports": {
+		"./contract": "./contract.ts"
+	},
+	"engines": {
+		"node": ">=26.15.1"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.10.0"
+	},
+	"devDependencies": {
+		"@earendil-works/pi-roam": "1.11.0",
+		"@biomejs/biome": "2.3.5",
+		"@testing-library/dom": "10.4.2",
+		"@testing-library/user-event": "14.6.14",
+		"@types/node": "22.19.19",
+		"jsdom": "31.0.1",
+		"typescript": "7.1.1-rc"
+	},
+	"scripts": {
+		"format": "biome check --write .",
+		"check": "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check .",
+		"test": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 \"test/*.test.ts\""
+	}
+}

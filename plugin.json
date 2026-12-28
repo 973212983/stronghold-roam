@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "local.stronghold",
+	"version": "0.1.0",
+	"title": "卫戍协议",
+	"description": "打《明日方舟》卫戍协议时的联机看板：共享一次游戏窗口，禁用名单、商店、买了什么和叠层自动读出，四个人看同一份共享牌池和全队层数。"
+}

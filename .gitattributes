@@ -1,0 +1,3 @@
+* text=auto eol=lf
+dps/engine/** linguist-vendored
+dps/data/** linguist-generated
